@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'sha256-NHFk0SUbVw1ucDzzhZ+LsGQ3GMW2iqWWY3YPo3HrjrM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'sha256-URIIbxxgGBW2kj4cAtLvhf4J7xuswqznunslYYOBeQU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Beyond 180</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1d5a4c;color:#fff3d6;font:18px/1.45 system-ui,sans-serif;padding:32px 20px}
 main{max-width:440px;margin:0 auto}h1{font-size:40px;line-height:1.05;margin:0 0 8px;color:#ffc93c}label{display:block;margin:28px 0 8px;font-weight:600}
 input,button{width:100%;min-height:58px;border-radius:12px;font:inherit;font-size:21px;border:2px solid #17100c}input{padding:0 14px;background:#fff8e6;color:#17100c;text-transform:uppercase;letter-spacing:.06em}
-button{margin-top:12px;background:#ffc93c;color:#17100c;font-weight:700}button:disabled{opacity:.6}:focus-visible{outline:3px solid #fff;outline-offset:2px}#stand{min-height:54px;font-weight:600}ol{padding-left:22px}li{margin:8px 0}
+button{margin-top:12px;background:#ffc93c;color:#17100c;font-weight:700}button:disabled{opacity:.6}:focus-visible{outline:3px solid #fff;outline-offset:2px}#stand{min-height:54px;font-weight:600}ol{padding-left:22px}li{margin:8px 0}.fuss{margin:32px 0 0;text-align:center}a{display:inline-block;color:inherit;padding:8px 12px;text-underline-offset:4px}
 </style></head><body><main>
 <h1>Beyond 180</h1><p>Gib den Code ein, den du bekommen hast. Dann lädt dein Gerät das Spiel herunter.</p>
 <label for="code">Dein Code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
 <button id="los">Spiel herunterladen</button><p id="stand" role="status"></p>
 <ol><li>Öffne nach dem Herunterladen die Datei <b>Beyond-180.apk</b>.</li><li>Fragt Android, ob der Browser Apps installieren darf, erlaube es.</li><li>Tippe auf „Installieren“. Neue Versionen meldet das Spiel danach von selbst.</li></ol>
+<p class="fuss"><a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
 </main><script>
 (function () {
-  var F = {"runden": 600000, "salz": "r+7n1bwairtb8MnmlhKfSQ==", "iv": "uDZgaUkumbEbo033", "fach": "Bn9rOQeb3Fl1AecuwvtpHZYBzeBcDiNvI+iSZe5kgTUZNXaPa9qBGSDnaTy6IEpj"}, $ = function (i) { return document.getElementById(i); }, von = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }, sage = function (t) { $('stand').textContent = t; };
+  var F = {"runden": 600000, "salz": "g7oylBxEpgJk9mXd0/JXzw==", "iv": "jlZW8yxWADIbnfMX", "fach": "hSByYR+hSwawRYazcEbmiFWVGhKRH/8tGb9hXrqhvuua6XszDHFTEWL+IyuIVVAR"}, $ = function (i) { return document.getElementById(i); }, von = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }, sage = function (t) { $('stand').textContent = t; };
   async function los() {
     var code = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 16) return sage('Der Code hat 16 Zeichen.');
     $('los').disabled = true; sage('Der Code wird geprüft.'); var schritt = 'code';
